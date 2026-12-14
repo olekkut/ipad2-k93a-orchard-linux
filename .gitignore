@@ -1,0 +1,17 @@
+﻿*.img
+*.img.zst
+*.cow
+*.ipsw
+*.img3
+*.dtre
+*.dtb
+*.bin
+*.fw
+*.pds
+*.hcd
+*.mtprops
+*authorized_keys*
+*id_ed25519*
+*.log
+*.journal
+k93a-private/
