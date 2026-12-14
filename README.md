@@ -54,12 +54,15 @@ cc -O2 -Wall -Wextra nbd/k93a-nbd-server.c -o k93a-nbd-server -lpthread
 
 All board support, kernel drivers, camera rotation fixes, and Omarchy A shell fixes are contributed upstream to [OrchardLinux](https://github.com/OrchardLinux):
 
-- **Kernel (`OrchardLinux/linux`):** [PR #443](https://github.com/OrchardLinux/linux/pull/443) (`k93a` / `S5L8942X` DTS, per-camera ISP rotation, `dwc2` Buffer DMA + INCR16, `f_ncm` low-order RX skbs) + `Tested-by` on [#415](https://github.com/OrchardLinux/linux/pull/415#issuecomment-7683249184) & [#427](https://github.com/OrchardLinux/linux/pull/427#issuecomment-7683249638)
-- **Board Catalog & Firmware (`OrchardLinux/orchard`):** [PR #831](https://github.com/OrchardLinux/orchard/pull/831) (`devices/k93a/` firmware recipe, `iPad 2 (Mid 2012)` UCM2 audio card link, bring-up docs)
-- **Camera App (`OrchardLinux/camera`):** [PR #8](https://github.com/OrchardLinux/camera/pull/8) (front-camera portrait rotation sign fix)
-- **Desktop & System (`OrchardLinux/omarchy-a`):**
-  - [PR #467](https://github.com/OrchardLinux/omarchy-a/pull/467) (`WifiPage.qml` empty network list fix)
-  - [Issue #468](https://github.com/OrchardLinux/omarchy-a/issues/468) (Design issue: `"Other…"` hidden Wi-Fi join & `WPA3 unsupported` badge)
-  - [PR #469](https://github.com/OrchardLinux/omarchy-a/pull/469) (`orchard-ssh.service` early bind + `usb0` UP on replug)
-  - [Comment on #461](https://github.com/OrchardLinux/omarchy-a/pull/461#issuecomment-7683239753) (live 32-bit `armv7h` telemetry on `iPad2,4`)
+### Merged & Shipped (including [`omarchy-a v0.6.0`](https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.6.0) / [`v0.6.1`](https://github.com/OrchardLinux/omarchy-a/releases/tag/v0.6.1))
+- **`OrchardLinux/omarchy-a` [PR #467](https://github.com/OrchardLinux/omarchy-a/pull/467) — MERGED:** Fixed `WifiPage.qml` empty Wi-Fi list (`rows` → `entries`) across every device.
+- **`OrchardLinux/omarchy-a` [PR #469](https://github.com/OrchardLinux/omarchy-a/pull/469) — MERGED (`v0.6.0`):** Early `orchard-ssh.service` `0.0.0.0:22` bind + `orchard-usb-network` USB replug recovery.
+- **`OrchardLinux/omarchy-a` [Issue #468](https://github.com/OrchardLinux/omarchy-a/issues/468) — IMPLEMENTED (`omarchy-a#476`, `v0.6.0`):** Design proposal for `"Other…"` hidden Wi-Fi join & `WPA3 unsupported` badge (credited in `v0.6.0` release notes).
+- **`OrchardLinux/omarchy-a` [PR #461](https://github.com/OrchardLinux/omarchy-a/pull/461#issuecomment-7683239753) — MERGED (`v0.6.0`):** Live physical `iPad2,4` 32-bit `armv7h` telemetry; official 32-bit Omarchy A images now ship with every release.
+- **`OrchardLinux/linux` [PR #415](https://github.com/OrchardLinux/linux/pull/415#issuecomment-7683249184) & [PR #427](https://github.com/OrchardLinux/linux/pull/427#issuecomment-7683249638) — MERGED:** Sibling `k93a` `Tested-by` feedback on camera rotation and `dwc2` Buffer DMA + INCR16 (`7.7 → 20.3 MB/s`, `24.14 s` boot).
+
+### Open & Rebased Upstream PRs (CI Green)
+- **Kernel (`OrchardLinux/linux`):** [PR #443](https://github.com/OrchardLinux/linux/pull/443) (`k93a` / `S5L8942X` DTS with zero NAND, `apple-z2` cal blob, `s5l-audio` Switch2, per-camera `apple-h4isp` rotation overrides, `dwc2` `quirk_avoids_skb_reserve`, `f_ncm` low-order RX skbs — rebased onto `armv7` after `#415`/`#427`)
+- **Board Catalog & Firmware (`OrchardLinux/orchard`):** [PR #831](https://github.com/OrchardLinux/orchard/pull/831) (`devices/k93a/` pinned `12H321` firmware recipe, `iPad 2 (Mid 2012)` UCM2 audio card link, bring-up docs — rebased onto `main` / `0.4.2`)
+- **Camera App (`OrchardLinux/camera`):** [PR #8](https://github.com/OrchardLinux/camera/pull/8) (front-camera portrait rotation sign fix; `aarch64` & `armv7h` CI green)
 
